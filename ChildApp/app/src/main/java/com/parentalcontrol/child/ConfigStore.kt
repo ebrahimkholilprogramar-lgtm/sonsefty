@@ -35,18 +35,26 @@ class ConfigStore(context: Context) {
         if (prefs.getString("pairing_key", null).isNullOrBlank()) {
             val random = SecureRandom()
             val key = (0 until 8).joinToString("") { random.nextInt(10).toString() }
-            prefs.edit().putString("pairing_key", key).commit()
+            val editor = prefs.edit()
+            editor.putString("pairing_key", key)
+            editor.commit()
         }
     }
 
     // --- Pairing ---
     var pairingKey: String
         get() = prefs.getString("pairing_key", "") ?: ""
-        set(value) = prefs.edit().putString("pairing_key", value).apply()
+        set(value) {
+            prefs.edit().putString("pairing_key", value).apply()
+        }
 
     var pairedWithParentId: String
         get() = prefs.getString("paired_parent_id", "") ?: ""
-        set(value) = prefs.edit().putString("paired_parent_id", value).commit()
+        set(value) {
+            val editor = prefs.edit()
+            editor.putString("paired_parent_id", value)
+            editor.commit()
+        }
 
     // --- Parent password (hashed, never stored in plain text) ---
     fun setParentPassword(plainPassword: String) {
@@ -64,7 +72,9 @@ class ConfigStore(context: Context) {
     fun setAppRules(rules: Map<String, Boolean>) {
         val obj = JSONObject()
         rules.forEach { (pkg, allowed) -> obj.put(pkg, allowed) }
-        prefs.edit().putString("app_rules", obj.toString()).commit()
+        val editor = prefs.edit()
+        editor.putString("app_rules", obj.toString())
+        editor.commit()
     }
 
     fun getAppRules(): Map<String, Boolean> {
@@ -89,7 +99,9 @@ class ConfigStore(context: Context) {
     fun setAppTimeLimits(limits: Map<String, Int>) {
         val obj = JSONObject()
         limits.forEach { (pkg, minutes) -> obj.put(pkg, minutes) }
-        prefs.edit().putString("app_time_limits", obj.toString()).commit()
+        val editor = prefs.edit()
+        editor.putString("app_time_limits", obj.toString())
+        editor.commit()
     }
 
     fun getAppTimeLimits(): Map<String, Int> {
@@ -108,7 +120,9 @@ class ConfigStore(context: Context) {
                 .substringBefore('/').substringBefore(':').removePrefix("www.").trim('.')
             value.takeIf { it.isNotBlank() && it.contains('.') && it.none { ch -> ch.isWhitespace() } }
         }.distinct().forEach { arr.put(it) }
-        prefs.edit().putString("allowed_domains", arr.toString()).commit()
+        val editor = prefs.edit()
+        editor.putString("allowed_domains", arr.toString())
+        editor.commit()
     }
 
     fun getAllowedDomains(): List<String> {
@@ -119,7 +133,11 @@ class ConfigStore(context: Context) {
 
     var browsingFilterEnabled: Boolean
         get() = prefs.getBoolean("browsing_filter_enabled", true)
-        set(value) { prefs.edit().putBoolean("browsing_filter_enabled", value).commit() }
+        set(value) {
+            val editor = prefs.edit()
+            editor.putBoolean("browsing_filter_enabled", value)
+            editor.commit()
+        }
 
     // --- Usage tracking: package -> minutes used today ---
     fun recordUsageMinute(pkg: String) {
