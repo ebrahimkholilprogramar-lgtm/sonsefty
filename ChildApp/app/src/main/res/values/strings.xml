@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Home Safety</string>
+    <string name="accessibility_service_description">Lets the Home Safety parental app enforce the app allow/deny list set by the parent.</string>
+</resources>
