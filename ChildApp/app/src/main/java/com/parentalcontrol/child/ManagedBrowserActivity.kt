@@ -3,7 +3,6 @@ package com.parentalcontrol.child
 import android.annotation.SuppressLint
 import android.graphics.Color
 import android.os.Bundle
-import android.view.ViewGroup
 import android.webkit.*
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
@@ -23,7 +22,7 @@ class ManagedBrowserActivity : AppCompatActivity() {
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(16, 18, 16, 12); setBackgroundColor(Color.rgb(241,246,249)) }
         root.addView(TextView(this).apply { text = "HOME SAFETY  •  MANAGED BROWSER"; textSize = 18f; setTextColor(Color.rgb(16,42,67)); setPadding(0,0,0,12) })
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        address = EditText(this).apply { hint = "https://example.com"; singleLine = true; setTextColor(Color.BLACK) }
+        address = EditText(this).apply { hint = "https://example.com"; maxLines = 1; setSingleLine(true); setTextColor(Color.BLACK) }
         row.addView(address, LinearLayout.LayoutParams(0, -2, 1f))
         row.addView(Button(this).apply { text = "GO"; setOnClickListener { openAddress() } })
         root.addView(row)
